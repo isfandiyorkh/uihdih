@@ -1,0 +1,1096 @@
+﻿<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f3f0e8" />
+  <title>VIRALIX | Официальная политика сервиса</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f3f0e8;
+      --bg-soft: #faf7f1;
+      --paper: #ffffff;
+      --ink: #141414;
+      --muted: #4d4a44;
+      --line: #dbd4c8;
+      --line-strong: #c9c0ad;
+      --accent: #3d3528;
+      --accent-soft: #776c58;
+      --ok: #2e5a3a;
+      --warn: #744f2d;
+      --risk: #6a2f2f;
+      --radius-lg: 16px;
+      --radius-md: 11px;
+      --shadow: 0 18px 44px #00000012;
+      --shadow-soft: 0 8px 20px #0000000b;
+      --max: 1080px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Manrope", "Segoe UI", sans-serif;
+      color: var(--ink);
+      background:
+        linear-gradient(180deg, #ffffffc4 0%, #ffffff00 160px),
+        linear-gradient(90deg, #00000002 1px, transparent 1px) 0 0 / 38px 38px,
+        repeating-linear-gradient(
+          90deg,
+          transparent 0 36px,
+          #00000003 36px 37px
+        ),
+        var(--bg);
+      line-height: 1.68;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.4;
+      background:
+        radial-gradient(760px 300px at 95% 8%, #0000000d, #00000000 73%),
+        radial-gradient(520px 240px at 6% 32%, #00000008, #00000000 75%),
+        radial-gradient(420px 220px at 74% 82%, #00000008, #00000000 78%);
+      animation: paperFloat 16s ease-in-out infinite alternate;
+      z-index: 0;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.14;
+      background:
+        radial-gradient(circle at 12% 82%, #00000008 0 1px, #00000000 1.8px) 0 0 / 28px 28px,
+        linear-gradient(120deg, #00000000 0 47%, #00000005 47% 53%, #00000000 53% 100%) 0 0 / 210px 210px;
+      animation: backdropDrift 28s linear infinite;
+      z-index: 0;
+    }
+
+    .progress {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 3px;
+      background: transparent;
+      z-index: 200;
+    }
+
+    .progress__bar {
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, #1f1b16, #645a4a, #1f1b16);
+      transition: width 120ms linear;
+    }
+
+    .shell {
+      width: 100%;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 20px 14px 52px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .shell::after {
+      content: "";
+      position: fixed;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      transform: translateX(-50%);
+      background: linear-gradient(180deg, #00000000, #00000010 12%, #00000000 88%);
+      pointer-events: none;
+      z-index: -1;
+      opacity: 0.3;
+    }
+
+    .masthead {
+      background: linear-gradient(180deg, #ffffff, #fbf9f4);
+      border: 1px solid var(--line-strong);
+      border-top: 3px solid #4a4337;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      padding: 24px 20px 18px;
+      margin-bottom: 12px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .masthead::before {
+      content: "VIRALIX REGULATION";
+      position: absolute;
+      right: 14px;
+      bottom: 8px;
+      font-family: "Playfair Display", "Times New Roman", serif;
+      font-size: clamp(17px, 2.2vw, 23px);
+      letter-spacing: 1.6px;
+      color: #0000000f;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .masthead::after {
+      content: "";
+      position: absolute;
+      right: -82px;
+      top: -82px;
+      width: 246px;
+      height: 246px;
+      border-radius: 50%;
+      border: 1px solid #00000014;
+      background: radial-gradient(circle at 28% 28%, #0000000a, #00000000 72%);
+      animation: floatMark 9s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .brandline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .tag {
+      font-family: "Manrope", sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.55px;
+      text-transform: uppercase;
+      border: 1px solid var(--line-strong);
+      color: #37342f;
+      border-radius: 999px;
+      padding: 5px 10px;
+      background: #f8f5ed;
+    }
+
+    .tag.alert {
+      border-color: #c7b18d;
+      background: #fdf8ee;
+      color: #5e4528;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: "Playfair Display", "Times New Roman", serif;
+      font-size: clamp(29px, 4.8vw, 48px);
+      line-height: 1.1;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      color: #121212;
+      text-wrap: balance;
+    }
+
+    .intro {
+      margin: 14px 0 0;
+      font-size: clamp(15px, 2.1vw, 18px);
+      color: #2f2e2a;
+      max-width: 980px;
+    }
+
+    .decree {
+      margin-top: 14px;
+      border-left: 3px solid #61594a;
+      background: #f7f4eb;
+      border: 1px solid #d4cdbd;
+      border-left-width: 3px;
+      border-radius: 9px;
+      padding: 10px 11px;
+      font-family: "Manrope", sans-serif;
+      font-size: 13px;
+      color: #2d2b28;
+    }
+
+    .stateline {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 8px;
+    }
+
+    .stateline span {
+      border: 1px solid #ddd6c8;
+      background: #fcfbf8;
+      border-radius: 9px;
+      padding: 7px 9px;
+      font-size: 12px;
+      line-height: 1.45;
+      color: #3f3a31;
+    }
+
+    .section {
+      background: linear-gradient(180deg, #ffffff, #fefdf9);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      padding: 15px 14px 13px;
+      margin-bottom: 10px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .section::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: linear-gradient(180deg, #6f6859, #6f685900 76%);
+    }
+
+    .section::after {
+      content: "§";
+      position: absolute;
+      right: 10px;
+      top: 8px;
+      font-family: "Playfair Display", "Times New Roman", serif;
+      font-size: 26px;
+      color: #00000012;
+      transition: transform 320ms ease;
+    }
+
+    .section h2 {
+      margin: 0 0 9px;
+      font-family: "Playfair Display", "Times New Roman", serif;
+      font-size: clamp(21px, 2.85vw, 28px);
+      line-height: 1.25;
+      color: #1a1a1a;
+      font-weight: 700;
+      text-wrap: balance;
+      padding-right: 34px;
+      letter-spacing: 0.2px;
+    }
+
+    .section h2::after {
+      content: "";
+      display: block;
+      width: 72px;
+      height: 1px;
+      margin-top: 6px;
+      background: linear-gradient(90deg, #5f584b, #5f584b00);
+    }
+
+    .section p {
+      margin: 0 0 8px;
+      font-size: 15px;
+      color: #24231f;
+    }
+
+    .section ul,
+    .section ol {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .section li {
+      margin: 0 0 8px;
+      font-size: 15px;
+      color: #282722;
+    }
+
+    .section strong {
+      color: #121212;
+    }
+
+    .callout {
+      margin-top: 10px;
+      border-radius: var(--radius-md);
+      border: 1px solid #d6d0c2;
+      background: #faf8f1;
+      padding: 10px 11px;
+      font-family: "Manrope", sans-serif;
+      font-size: 13px;
+      color: #36342f;
+      box-shadow: inset 0 1px 0 #ffffff;
+    }
+
+    .callout.ok {
+      border-color: #bbd1bf;
+      background: #f4faf5;
+      color: var(--ok);
+    }
+
+    .callout.warn {
+      border-color: #dcc9b3;
+      background: #fdf7f1;
+      color: var(--warn);
+    }
+
+    .callout.risk {
+      border-color: #d9bfbf;
+      background: #fdf4f4;
+      color: var(--risk);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 10px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: #ffffff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 640px;
+      font-family: "Manrope", sans-serif;
+      font-size: 13px;
+    }
+
+    th, td {
+      text-align: left;
+      border-bottom: 1px solid #e8e5dd;
+      padding: 8px 9px;
+      vertical-align: top;
+      color: #2f2e2a;
+    }
+
+    th {
+      background: #f4f1e8;
+      color: #1c1c1c;
+      font-weight: 700;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .appendix {
+      background: #fcfaf5;
+      border-style: dashed;
+    }
+
+    .footer {
+      margin-top: 12px;
+      background: linear-gradient(180deg, #ffffff, #f8f4ea);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-lg);
+      padding: 16px 14px 14px;
+      color: #2f2f2f;
+      font-size: 13px;
+      box-shadow: var(--shadow);
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .footer strong {
+      color: #111;
+      font-family: "Playfair Display", "Times New Roman", serif;
+      font-size: clamp(20px, 2.5vw, 28px);
+      line-height: 1.1;
+      letter-spacing: 0.2px;
+    }
+
+    .edition-badge {
+      border: 1px solid #c7bcaa;
+      background: #f8f4ea;
+      color: #4f4739;
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.55px;
+      font-weight: 700;
+    }
+
+    .footer-text {
+      margin: 0 0 12px;
+      font-size: 14px;
+      color: #2f2c28;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 9px;
+      margin-bottom: 10px;
+    }
+
+    .footer-card {
+      border: 1px solid #d9d2c4;
+      border-radius: 10px;
+      background: #fffefb;
+      padding: 10px 11px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .footer-card h3 {
+      margin: 0 0 6px;
+      font-size: 12px;
+      line-height: 1.2;
+      text-transform: uppercase;
+      letter-spacing: 0.55px;
+      color: #40392f;
+      font-family: "Manrope", sans-serif;
+    }
+
+    .footer-card p {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.55;
+      color: #3a372f;
+    }
+
+    .footer-sign {
+      border-top: 1px dashed #cbc2b1;
+      padding-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #5a5448;
+    }
+
+    .legal-strip {
+      margin-top: 10px;
+      border-top: 1px solid #d8d0c2;
+      padding: 11px 6px 0;
+      text-align: center;
+      font-family: "Manrope", sans-serif;
+      font-size: 11px;
+      line-height: 1.65;
+      color: #6a6458;
+      letter-spacing: 0.15px;
+    }
+
+    .legal-strip small {
+      display: block;
+      margin-top: 6px;
+      font-size: 10px;
+      color: #8a8275;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .to-top {
+      position: fixed;
+      right: 12px;
+      bottom: 12px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid #bfb7a7;
+      background: conic-gradient(#2d2821 var(--scroll-ratio, 0%), #e9e2d4 0);
+      color: #1f1c17;
+      font-size: 19px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 12px 24px #00000012;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 220ms ease, transform 220ms ease;
+      z-index: 220;
+    }
+
+    .to-top.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px) scale(0.995);
+      filter: blur(2px);
+      transition:
+        opacity 560ms ease,
+        transform 560ms cubic-bezier(0.2, 0.85, 0.2, 1),
+        filter 560ms ease;
+      transition-delay: var(--reveal-delay, 0ms);
+    }
+
+    .reveal.show {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+    }
+
+    .section:hover::after {
+      transform: translateY(-2px);
+    }
+
+    @keyframes floatMark {
+      0%, 100% { transform: translate(0, 0); opacity: 0.65; }
+      50% { transform: translate(-10px, 9px); opacity: 1; }
+    }
+
+    @keyframes paperFloat {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-10px, 8px, 0); }
+    }
+
+    @keyframes backdropDrift {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(16px, -12px, 0); }
+    }
+
+    @media (max-width: 720px) {
+      .shell {
+        padding: 13px 10px 40px;
+      }
+
+      .masthead {
+        padding: 18px 12px 14px;
+      }
+
+      .section {
+        padding: 13px 10px 11px;
+      }
+
+      .section p,
+      .section li {
+        font-size: 14px;
+      }
+
+      .footer {
+        padding: 13px 11px 12px;
+      }
+
+      .footer strong {
+        font-size: clamp(18px, 7vw, 24px);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 1ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 1ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress"><div class="progress__bar" id="progressBar"></div></div>
+
+  <div class="shell">
+    <header class="masthead reveal">
+      <div class="brandline">
+        <span class="tag">Официальный документ</span>
+        <span class="tag">VIRALIX BOT</span>
+        <span class="tag">Редакция 3.0</span>
+        <span class="tag alert">Обязательно для пользователей и админов</span>
+      </div>
+      <h1>Официальная политика сервиса VIRALIX</h1>
+      <p class="intro">
+        Настоящий документ устанавливает единый нормативный порядок для функционирования сервиса,
+        взаимодействия с пользователями, обработки финансовых операций, разрешения споров и применения
+        санкций. Политика сформулирована в формате практического регламента: каждый пункт ориентирован
+        на конкретное решение и применяется администрацией в неизменном виде.
+      </p>
+      <div class="decree">
+        С момента публикации данный регламент признается основным источником правил сервиса.
+        Приоритет в любых спорных ситуациях имеют данные системы, журналы событий и статусы операций.
+      </div>
+      <div class="stateline">
+        <span><strong>Статус:</strong> Действующая официальная редакция.</span>
+        <span><strong>Применение:</strong> Обязательно для всех профилей без исключений.</span>
+        <span><strong>Приоритет:</strong> Проверяемые системные данные и журналы.</span>
+      </div>
+    </header>
+
+    <section class="section reveal">
+      <h2>1. Преамбула и правовой статус документа</h2>
+      <p>
+        Политика VIRALIX является внутренним обязательным регламентом и применяется ко всем пользователям
+        без исключений, независимо от объема активности, уровня, статуса или истории операций.
+      </p>
+      <ul>
+        <li>Документ определяет единые правила, а не рекомендации.</li>
+        <li>Администрация не рассматривает обращения вне рамок утвержденных пунктов.</li>
+        <li>Любое использование бота считается полным и безусловным согласием с текущей редакцией.</li>
+      </ul>
+    </section>
+
+    <section class="section reveal">
+      <h2>2. Цели политики и базовые принципы управления</h2>
+      <p>Политика принята для выполнения трех приоритетных задач:</p>
+      <ul>
+        <li>сохранение устойчивости внутренней экономики сервиса;</li>
+        <li>обеспечение равного применения правил ко всем пользователям;</li>
+        <li>минимизация конфликтов за счет прозрачного и проверяемого порядка решений.</li>
+      </ul>
+      <p>
+        Ключевые принципы: доказуемость, последовательность, соразмерность мер, недопустимость двойных стандартов,
+        приоритет фактов над субъективной трактовкой.
+      </p>
+    </section>
+
+    <section class="section reveal">
+      <h2>3. Область действия и применимость</h2>
+      <ul>
+        <li>Политика распространяется на игровые сессии, финансовые операции, бонусные механики, тикеты и модерацию.</li>
+        <li>Документ обязателен для операторов, модераторов и администраторов сервиса.</li>
+        <li>Пункты применяются к событиям, зафиксированным после публикации редакции.</li>
+      </ul>
+      <div class="callout warn">
+        Исключения допускаются только при критическом инциденте безопасности и оформляются отдельным решением администрации.
+      </div>
+    </section>
+
+    <section class="section reveal">
+      <h2>4. Термины и определения</h2>
+      <ul>
+        <li><strong>Профиль</strong> — учетная запись пользователя, связанная с Telegram ID.</li>
+        <li><strong>Баланс</strong> — основной учетный показатель средств пользователя внутри сервиса.</li>
+        <li><strong>Кэшбэк-копилка</strong> — отдельный накопительный контур с отдельным режимом доступа.</li>
+        <li><strong>Сессия</strong> — единичный игровой цикл от старта ставки до фиксации результата.</li>
+        <li><strong>Заявка</strong> — формализованная запись операции пополнения или вывода.</li>
+        <li><strong>Транзакция</strong> — неизменяемая системная запись начисления/списания.</li>
+        <li><strong>Системный лог</strong> — журнал событий, формируемый сервисом автоматически.</li>
+      </ul>
+    </section>
+
+    <section class="section reveal">
+      <h2>5. Допустимость использования и юрисдикция</h2>
+      <ul>
+        <li>Пользователь обязан самостоятельно проверить, что использование сервиса соответствует применимым требованиям его территории.</li>
+        <li>Ответственность за правомерность действий, соблюдение местных ограничений и налоговых/отчетных обязанностей несет пользователь.</li>
+        <li>Администрация вправе ограничить доступ при выявлении юридических или комплаенс-рисков, подтвержденных внутренней проверкой.</li>
+      </ul>
+      <div class="callout risk">
+        При наличии правового конфликта приоритет имеют требования применимого законодательства и зафиксированные системные данные по операциям.
+      </div>
+    </section>
+
+    <section class="section reveal">
+      <h2>6. Политика аккаунта, идентификации и доступа</h2>
+      <ul>
+        <li>Один Telegram-аккаунт = один профиль в VIRALIX.</li>
+        <li>Передача аккаунта третьим лицам, коллективный доступ, аренда или продажа доступа запрещены.</li>
+        <li>Действия, совершенные через аккаунт, считаются действиями владельца аккаунта.</li>
+        <li>Пользователь обязан обеспечить безопасность своего Telegram-профиля и устройства.</li>
+      </ul>
+    </section>
+
+    <section class="section reveal">
+      <h2>7. Функционирование игровой системы</h2>
+      <p>
+        Игровые механики используют события Telegram dice в сочетании с серверной логикой сервиса.
+        Итоговая запись в базе данных является единственным официальным результатом игровой операции.
+      </p>
+      <ul>
+        <li>Результат сессии считается действительным после успешной фиксации в системе.</li>
+        <li>Ручная корректировка результата без служебного основания не применяется.</li>
+        <li>Случаи ошибок обрабатываются только через регламент технических инцидентов.</li>
+      </ul>
+    </section>
+
+    <section class="section reveal">
+      <h2>8. Экономическая устойчивость и риск-менеджмент</h2>
+      <p>
+        Для защиты общей платежеспособности сервис применяет многослойную систему лимитов.
+        Эти лимиты являются системным механизмом управления риском, а не санкцией.
+      </p>
+      <ul>
+        <li>персональные лимиты ставки;</li>
+        <li>дневные лимиты прибыли пользователя;</li>
+        <li>лимиты риска банка на операцию и на период;</li>
+        <li>временные блокировки при достижении порогов.</li>
+      </ul>
+      <div class="callout">
+        Ограничения вступают в действие автоматически и не требуют ручного подтверждения администратором.
+      </div>
+    </section>
+
+    <section class="section reveal">
+      <h2>9. Запрещенные практики и злоупотребления</h2>
+      <ul>
+        <li>мультиаккаунтинг в любом виде;</li>
+        <li>автоматизация действий (боты, скрипты, макросы, автокликеры);</li>
+        <li>поиск и эксплуатация уязвимостей логики ради финансовой выгоды;</li>
+        <li>координация действий группой пользователей с целью обхода лимитов;</li>
+        <li>манипулятивное давление на поддержку и администрацию.</li>
+      </ul>
+      <div class="callout risk">
+        Попытка извлечения выгоды из известного бага рассматривается как нарушение даже без явного предупреждения.
+      </div>
+    </section>
+
+    <section class="section reveal">
+      <h2>10. Пополнение: порядок, верификация, финализация</h2>
+      <ul>
+        <li>Пополнение проводится только через заявку, созданную в интерфейсе сервиса.</li>
+        <li>Статус <strong>pending</strong> означает, что зачисление еще не произведено.</li>
+        <li>Зачисление выполняется исключительно после проверки администратором.</li>
+        <li>При отклонении пользователь получает мотивированную причину.</li>
+      </ul>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Статус</th>
+              <th>Юридический смысл</th>
+              <th>Финансовый эффект</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>pending</td>
+              <td>Заявка принята, но не подтверждена</td>
+              <td>Зачисления нет</td>
+            </tr>
+            <tr>
+              <td>approved</td>
+              <td>Заявка признана корректной</td>
+              <td>Средства зачислены по регламенту</td>
+            </tr>
+            <tr>
+              <td>rejected</td>
+              <td>Заявка отклонена по основаниям</td>
+              <td>Зачисление не выполняется</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section reveal">
+      <h2>11. Вывод: процедура, статусы, основания отказа</h2>
+      <ul>
+        <li>Вывод доступен при соблюдении системных критериев и лимитов.</li>
+        <li>Вывод средств, сформированных исключительно промокодами и бонусными начислениями, не допускается без подтвержденного депозита на профиле.</li>
+        <li>Квалифицирующий депозит должен быть подтвержден системой; вывод активируется только по истечении 72 часов с момента последнего депозита (период удержания).</li>
+        <li>При создании заявки сумма и комиссии резервируются до финального статуса.</li>
+        <li>При отказе резерв подлежит возврату согласно источнику списания.</li>
+        <li>Финальное решение формализуется только через изменение статуса заявки в системе.</li>
+      </ul>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Статус</th>
+              <th>Операционное значение</th>
+              <th>Результат для пользователя</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>pending</td>
+              <td>Ожидает первичной проверки</td>
+              <td>Ожидание</td>
+            </tr>
+            <tr>
+              <td>awaiting_check</td>
+              <td>Подготовка подтверждающего документа</td>
+              <td>Ожидание передачи чека</td>
+            </tr>
+            <tr>
+              <td>approved</td>
+              <td>Операция завершена</td>
+              <td>Получение чека</td>
+            </tr>
+            <tr>
+              <td>rejected</td>
+              <td>Операция отклонена с основанием</td>
+              <td>Возврат резерва по регламенту</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section reveal">
+      <h2>12. Комиссии, удержания и возвраты</h2>
+      <p>
+        Комиссионные и сервисные удержания применяются по текущей конфигурации платформы.
+        Все удержания и возвраты отражаются транзакционно и доступны для внутренней верификации.
+      </p>
+      <ul>
+        <li>Комиссия считается частью финансового протокола операции.</li>
+        <li>Возврат комиссии возможен только при подтвержденной отмене или отклонении операции.</li>
+        <li>Решение о возврате всегда подтверждается записями в журнале транзакций.</li>
+      </ul>
+    </section>
+
+    <section class="section reveal">
+      <h2>13. Бонусная модель, титулы и реферальные механики</h2>
+      <ul>
+        <li>Любые бонусы предоставляются на условиях, определенных системой.</li>
+        <li>Реферальные выплаты могут быть отложены до достижения оборота и иных условий.</li>
+        <li>Бонусы, полученные через нарушение правил, подлежат отмене.</li>
+        <li>Администрация вправе приостановить бонусные начисления в период аномальной активности.</li>
+      </ul>
+      <div class="callout warn">
+        Бонусы не являются безусловным активом до выполнения всех критериев, проверяемых системой.
+      </div>
+    </section>
+
+    <section class="section reveal">
+      <h2>14. Промокоды и ограничения активации</h2>
+      <ul>
+        <li>Промокоды имеют лимит использования, срок действия и возможные дополнительные условия.</li>
+        <li>Повторная активация одного кода одним пользователем не допускается, если не указано иное.</li>
+        <li>При техническом конфликте приоритет имеет фактическая запись об активации в базе.</li>
+      </ul>
+    </section>
+
+    <section class="section reveal">
+      <h2>15. Поддержка, тикеты и сроки ответа</h2>
+      <ul>
+        <li>Все обращения подаются через тикет-систему.</li>
+        <li>Для корректного разбора пользователь обязан указывать конкретику: номер заявки, время, суть проблемы.</li>
+        <li>Срок ответа зависит от сложности инцидента и объема необходимой проверки.</li>
+        <li>Неуважительная коммуникация не ускоряет рассмотрение и может привести к ограничению поддержки.</li>
+      </ul>
+      <div class="callout">
+        Повторные сообщения с одинаковым содержанием объединяются в один кейс и не создают параллельных разбирательств.
+      </div>
+    </section>
+
+    <section class="section reveal">
+      <h2>16. Споры и стандарт доказательств</h2>
+      <p>Решение в споре принимается по иерархии доказательств:</p>
+      <ol>
+        <li>неизменяемые записи транзакций и статусов операций;</li>
+        <li>системные логи по времени и типу события;</li>
+        <li>служебные журналы администраторских действий;</li>
+        <li>материалы пользователя (скриншоты, комментарии, внешние доказательства).</li>
+      </ol>
+      <div class="callout risk">
+        Скриншот сам по себе не отменяет результат, если система зафиксировала завершенную операцию.
+      </div>
+    </section>
+
+    <section class="section reveal">
+      <h2>17. Технические инциденты и порядок компенсации</h2>
+      <ul>
+        <li>Инцидент признается только при подтверждении по логам и базе данных.</li>
+        <li>При подтверждении сбоя применяется регламент возврата или корректирующей операции.</li>
+        <li>Если операция подтверждена системой как завершенная, она считается действительной.</li>
+        <li>В период инцидента отдельные функции могут быть временно ограничены.</li>
+      </ul>
+    </section>
+
+    <section class="section reveal">
+      <h2>18. Противодействие мошенничеству</h2>
+      <ul>
+        <li>Сервис применяет автоматические и ручные методы антифрода.</li>
+        <li>Подозрительные операции могут быть временно приостановлены для проверки.</li>
+        <li>Мультиаккаунтинг квалифицируется как критическое нарушение: при фиксации признаков использования одним лицом нескольких профилей сервис вправе блокировать все связанные аккаунты; для выявления применяются технические и поведенческие сервисы корреляции.</li>
+        <li>При подтверждении злоупотребления применяется санкция согласно матрице нарушений.</li>
+      </ul>
+      <div class="callout ok">
+        Цель антифрода — защита добросовестных пользователей и сохранение устойчивости всей системы.
+      </div>
+    </section>
+
+    <section class="section reveal">
+      <h2>19. Матрица санкций</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Уровень</th>
+              <th>Тип нарушения</th>
+              <th>Меры</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>I</td>
+              <td>Незначительное процедурное нарушение</td>
+              <td>Предупреждение, фиксация в журнале</td>
+            </tr>
+            <tr>
+              <td>II</td>
+              <td>Повторные нарушения, агрессивное поведение, манипуляции в обращениях</td>
+              <td>Временные ограничения по операциям/поддержке</td>
+            </tr>
+            <tr>
+              <td>III</td>
+              <td>Системные попытки обхода правил, бонусные злоупотребления</td>
+              <td>Отмена начислений, длительные ограничения, ручной контроль</td>
+            </tr>
+            <tr>
+              <td>IV</td>
+              <td>Мошенничество, мультиаккаунтинг, эксплуатация уязвимостей</td>
+              <td>Полная блокировка аккаунта и отмена спорных операций</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout warn">
+        При тяжелом нарушении администрация вправе применить максимальную меру сразу, без промежуточных этапов.
+      </div>
+    </section>
+
+    <section class="section reveal">
+      <h2>20. Политика данных и внутреннего аудита</h2>
+      <ul>
+        <li>Сервис хранит минимально необходимый объем данных для работы функций и разрешения споров.</li>
+        <li>История операций и тикетов может использоваться для внутреннего аудита безопасности.</li>
+        <li>Данные не используются для целей, не связанных с функционированием и защитой сервиса.</li>
+        <li>Доступ к служебным данным ограничен ролью и задачами сотрудника.</li>
+      </ul>
+    </section>
+
+    <section class="section reveal">
+      <h2>21. Коммуникационная политика администрации</h2>
+      <ul>
+        <li>Ответы администрации должны быть нейтральными, фактологичными и опираться на записи системы.</li>
+        <li>Запрещены неформальные обещания, противоречащие регламенту.</li>
+        <li>Каждое отказное решение сопровождается указанием основания и статуса операции.</li>
+        <li>При эскалации спора администратор обязан передать кейс с полной фактологической сводкой.</li>
+      </ul>
+    </section>
+
+    <section class="section reveal">
+      <h2>22. Изменение и актуализация политики</h2>
+      <ul>
+        <li>Администрация вправе обновлять документ для поддержания устойчивости и правовой определенности.</li>
+        <li>Новая редакция действует с момента публикации в официальном канале документа (кнопка «Политика»).</li>
+        <li>Продолжение использования сервиса после публикации редакции означает согласие с ней.</li>
+      </ul>
+    </section>
+
+    <section class="section appendix reveal">
+      <h2>Приложение А. Единый алгоритм разбирательства инцидента</h2>
+      <ol>
+        <li>Идентификация события по времени, ID пользователя, типу операции.</li>
+        <li>Проверка статуса операции в базе.</li>
+        <li>Сопоставление с транзакциями и логами.</li>
+        <li>Классификация: штатная операция / ошибка / злоупотребление.</li>
+        <li>Выбор решения по матрице санкций или по регламенту возврата.</li>
+        <li>Фиксация итога в тикете и служебной заметке.</li>
+      </ol>
+    </section>
+
+    <section class="section appendix reveal">
+      <h2>Приложение Б. Стандарт формулировки решения для пользователя</h2>
+      <p>
+        «Проверка завершена. По данным системы операция №[ID] имеет статус [STATUS].
+        Основание решения: [КРАТКОЕ ОБОСНОВАНИЕ]. Применено действие: [МЕРА].
+        Данное решение принято в соответствии с пунктом [N] официальной политики сервиса.»
+      </p>
+      <div class="callout">
+        Применение шаблона снижает конфликтность, исключает неоднозначные ответы и обеспечивает единый стандарт коммуникации.
+      </div>
+    </section>
+
+    <section class="section reveal">
+      <h2>23. Заключительное положение</h2>
+      <p>
+        Политика VIRALIX создана как серьезный управленческий документ: ее задача не в формальности,
+        а в реальном обеспечении предсказуемости решений, финансовой устойчивости и равных правил для всех.
+      </p>
+      <p>
+        В случае любого конфликта основой решения является не интерпретация сторон, а проверяемые данные системы.
+        Тем самым исключается субъективность и обеспечивается единый порядок правоприменения внутри сервиса.
+      </p>
+    </section>
+
+    <footer class="footer reveal">
+      <div class="footer-top">
+        <strong>VIRALIX BOT | Официальная политика и регламент сервиса</strong>
+        <span class="edition-badge">Редакция 3.1</span>
+      </div>
+      <p class="footer-text">
+        Документ предназначен для публичного ознакомления пользователей и практической работы администрации
+        при рассмотрении операционных, финансовых и спорных ситуаций.
+      </p>
+      <div class="footer-grid">
+        <article class="footer-card">
+          <h3>Статус документа</h3>
+          <p>Действующая обязательная редакция. Применяется ко всем зарегистрированным профилям без исключений.</p>
+        </article>
+        <article class="footer-card">
+          <h3>Основание решений</h3>
+          <p>Приоритет имеют подтвержденные системные записи: транзакции, журналы событий и служебные логи.</p>
+        </article>
+        <article class="footer-card">
+          <h3>Порядок эскалации</h3>
+          <p>Спорные кейсы передаются на расширенную проверку с полной фактологической сводкой и ссылкой на пункт политики.</p>
+        </article>
+      </div>
+      <div class="footer-sign">
+        <span>Утверждено администрацией VIRALIX</span>
+        <span>Публикация в WebApp является официальным каналом документа</span>
+      </div>
+    </footer>
+    <div class="legal-strip reveal">
+      Данный материал является публичной редакцией внутренней политики VIRALIX и единым стандартом модерации, поддержки и разрешения спорных ситуаций.
+      При расхождении трактовок приоритет имеет текст документа, размещенный на этой странице, и подтвержденные системные записи по операциям и обращениям.
+      <small>VIRALIX Compliance Notice • All Rights Reserved</small>
+    </div>
+  </div>
+
+  <button class="to-top" id="toTopBtn" aria-label="Наверх">↑</button>
+
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script>
+    (function () {
+      var tg = window.Telegram && window.Telegram.WebApp;
+      if (tg) {
+        tg.ready();
+        tg.expand();
+      }
+
+      var reveals = document.querySelectorAll(".reveal");
+      var bar = document.getElementById("progressBar");
+      var topBtn = document.getElementById("toTopBtn");
+
+      var revealObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("show");
+          revealObserver.unobserve(entry.target);
+        });
+      }, { threshold: 0.1 });
+
+      reveals.forEach(function (el, idx) {
+        el.style.setProperty("--reveal-delay", ((idx % 8) * 45) + "ms");
+        revealObserver.observe(el);
+      });
+
+      function refreshProgress() {
+        var scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+        var docH = document.documentElement.scrollHeight - window.innerHeight;
+        var ratio = docH > 0 ? Math.min(1, Math.max(0, scrollTop / docH)) : 0;
+        bar.style.width = (ratio * 100).toFixed(2) + "%";
+        topBtn.style.setProperty("--scroll-ratio", (ratio * 100).toFixed(2) + "%");
+        if (scrollTop > 380) {
+          topBtn.classList.add("show");
+        } else {
+          topBtn.classList.remove("show");
+        }
+      }
+
+      window.addEventListener("scroll", refreshProgress, { passive: true });
+      window.addEventListener("resize", refreshProgress);
+      refreshProgress();
+
+      topBtn.addEventListener("click", function () {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    })();
+  </script>
+</body>
+</html>
